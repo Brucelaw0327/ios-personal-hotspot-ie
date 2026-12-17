@@ -3,6 +3,7 @@
 
 用法: python3 mkpatch.py <stock.ko> <out.ko>
 仅适用于 wlan_drv_gen4m_6985_6639.ko（MT6985 / MT6639）
+已验证 OS3.0.305.0 与 OS4.0.3.0 的驱动上下文/函数一致
 """
 import sys
 import hashlib

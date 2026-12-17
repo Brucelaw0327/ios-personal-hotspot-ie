@@ -1,8 +1,10 @@
 # 红米 K60 Ultra 热点被 iOS 判为「个人热点」
 
-> 状态：**已修复**（2026-12-02）
-> 设备：Redmi K60 Ultra（corot / MT6985 / MT6639），HyperOS 3.0.305.0.WMLCNXM / Android 16，KernelSU
-> 适用驱动：`wlan_drv_gen4m_6985_6639.ko`，stock sha256 `12257df33addbd45e4112426e71ea872783014eed8bf02a79dcbd8cb8dabcddb`
+> 状态：**已修复并验证 OS4**（OS3 2026-12-02，OS4 2026-12-17）
+> 设备：Redmi K60 Ultra（corot / MT6985 / MT6639），HyperOS 3.0.305.0.WMLCNXM / Android 16 与 HyperOS 4.0.3.0.XMLCNXM / Android 17，KernelSU
+> 适用驱动：`wlan_drv_gen4m_6985_6639.ko`
+> - OS3.0.305.0：stock sha256 `12257df33addbd45e4112426e71ea872783014eed8bf02a79dcbd8cb8dabcddb`
+> - OS4.0.3.0：stock sha256 `8c0725d664c13dd509a483b7daaceee18a4144fe7cc0d7890bfb727099006ea8`（符号地址与函数字节同 OS3，上下文一致，已验证）
 
 ## TL;DR
 
@@ -208,7 +210,7 @@ ls -Z /data/adb/modules/wlan_noapple/work.ko                # u:object_r:vendor_
 
 - **对其他系统功能的影响**：patch 只让 beacon 里不再生成 Apple IE，未观察到副作用，
   但没跑完整的连接 / 漫游 / 省电回归测试。
-- **其他 ROM 版本**：只在 HyperOS 3.0.305.0.WMLCNXM 上验证过。其他版本的驱动是否同样结构、
+- **其他 ROM 版本**：只在 HyperOS 3.0.305.0.WMLCNXM 与 HyperOS 4.0.3.0.XMLCNXM 上验证过。其他版本的驱动是否同样结构、
   偏移是否仍然成立，未测；模块的上下文校验会拦住不匹配的情况。
 - **`ucMiSapOui` 的真实初值来源**：2.4 的解释与观察一致，但没有抓取该字段的运行时值来直接证实。
 - **小米 IE `dd0411223301` 是否必须**：清空 `vendor_elements` 后 iOS 是否仍显示普通 Wi-Fi，

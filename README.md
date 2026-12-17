@@ -23,6 +23,7 @@
 | 机型 | 系统版本 | 状态 |
 |---|---|---|
 | Redmi K60 Ultra（corot / MT6985） | HyperOS 3.0.305.0.WMLCNXM（Android 16） | ✅ 已验证 |
+| Redmi K60 Ultra（corot / MT6985） | HyperOS 4.0.3.0.XMLCNXM（Android 17） | ✅ 已验证 |
 
 其他机型/系统版本请先按 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) 里的三条命令自检。
 
@@ -64,7 +65,7 @@ python3 tools/mkpatch.py stock.ko patched.ko
 ## 免责
 
 - 仓库**不包含**任何厂商二进制（`.ko` 属厂商版权），patch 必须用你自己设备上的驱动生成。
-- 仅验证于 `corot` + HyperOS 3.0.305.0.WMLCNXM + `wlan_drv_gen4m_6985_6639.ko`（stock sha256 `12257df3…abcddb`）。换 ROM 版本或换机型需重新核对偏移。
+- 已验证于 `corot` + HyperOS 3.0.305.0.WMLCNXM + `wlan_drv_gen4m_6985_6639.ko`（stock sha256 `12257df3…abcddb`），以及 HyperOS 4.0.3.0.XMLCNXM（stock sha256 `8c0725d6…99006ea8`）。其他 ROM 版本或换机型需重新核对偏移。
 - 修改系统分区需要在驱动加载前替换文件，属于 root 级操作。模块内每一步都有校验，失败会放弃挂载并回到原厂行为，但仅用于你本人拥有的设备；仍请自行承担风险。
 - `service.sh` 会在开完机后把 `hotspot_vendor_specific` 改回 `dd0411223301`——即**主动覆盖**你在 HyperOS「设备标识」里的选择，这是有意为之。
 
