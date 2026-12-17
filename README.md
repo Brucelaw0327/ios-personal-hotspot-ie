@@ -35,6 +35,18 @@ module/   KernelSU 模块（精简版，不含驱动二进制）
 tools/    mkpatch.py：用自己的 stock.ko 生成 patch 后的 .ko
 ```
 
+## 同时启用网络共享硬件加速
+
+澎湃 OS 的 `WifiFeatureControl` 在热点启动时会读取 `cloud_wcn_feature_enable_list`，只有包含 `TetherOffLoad` 才保持硬件 offload 开启，否则会把 `tether_offload_disabled` 强制写回 `1`。
+模块的 `service.sh` 开机时会幂等地把 `TetherOffLoad` 加入该名单（保留原有项），并把 `tether_offload_disabled` 设为 `0`；热点重启后 `tethering` 会启动 `tetheroffloadservice`（HIDL 1.1）。
+
+验证命令：
+
+```sh
+adb shell 'dumpsys tethering | sed -n "/Hardware offload:/,/BPF offload:/p"'
+# 期望看到: Offload HALs started / Offload Control HAL version: HIDL 1.1 / ForwardedStats 有计数
+```
+
 ## 快速开始
 
 ```sh

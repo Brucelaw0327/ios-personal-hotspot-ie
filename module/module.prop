@@ -1,6 +1,6 @@
 id=wlan_noapple
 name=WLAN No Apple IE
-version=1.1
-versionCode=11
+version=1.2
+versionCode=12
 author=Brucelaw0327
-description=K60U(corot) HyperOS 3.0/4.0 (Android 16/17) :: skip rlmGenerateMiOuiIE so iOS does not flag the hotspot as Personal Hotspot
+description=K60U(corot) HyperOS 3.0/4.0 (Android 16/17) :: skip rlmGenerateMiOuiIE so iOS does not flag the hotspot as Personal Hotspot; enable tether hardware offload
